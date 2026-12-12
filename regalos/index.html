@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/estilos.css?v=202612121653">
-<link rel="stylesheet" href="../assets/egresados.css?v=202612121653">
+<link rel="stylesheet" href="../assets/estilos.css?v=202612121702">
+<link rel="stylesheet" href="../assets/egresados.css?v=202612121702">
 </head>
 <body class="eg tema-regalos">
 
@@ -49,8 +49,8 @@
 <h2 class="sec-titulo display">Cómo comprar</h2>
 <p class="sec-bajada">Simple y por WhatsApp, en cuatro pasos.</p>
 <div class="pasos">
-<div class="paso"><b>1</b><h3>Pedís por WhatsApp</h3><p>Tocá «Pedir» en el producto y contanos tu idea: una foto, un texto o un logo.</p></div>
-<div class="paso"><b>2</b><h3>Aprobás el diseño</h3><p>Te mandamos una vista previa sin cargo. Hacemos el producto recién cuando la aprobás.</p></div>
+<div class="paso"><b>1</b><h3>Armás tu carrito</h3><p>Elegí los productos, el talle y la cantidad, y tocá «Enviar pedido por WhatsApp».</p></div>
+<div class="paso"><b>2</b><h3>Aprobás el diseño</h3><p>Nos mandás la foto o la idea y te mostramos una vista previa sin cargo antes de hacerlo.</p></div>
 <div class="paso"><b>3</b><h3>Pagás</h3><p>Por transferencia o en efectivo.</p></div>
 <div class="paso"><b>4</b><h3>Lo recibís</h3><p>En 3 a 15 días hábiles desde que aprobás el diseño. Envío a todo el país o retiro en José C. Paz.</p></div>
 </div>
@@ -113,10 +113,11 @@
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
 </button>
 
-<script src="../assets/js/whatsapp.js?v=202612121653"></script>
-<script src="../assets/js/arriba.js?v=202612121653"></script>
-<script src="../assets/js/menu.js?v=202612121653"></script>
-<script src="../assets/js/catalogo-regalos.js?v=202612121653"></script>
+<script src="../assets/js/whatsapp.js?v=202612121702"></script>
+<script src="../assets/js/arriba.js?v=202612121702"></script>
+<script src="../assets/js/menu.js?v=202612121702"></script>
+<script src="../assets/js/catalogo-regalos.js?v=202612121702"></script>
+<script src="../assets/js/carrito.js?v=202612121702"></script>
 <script>
 (function () {
   var C = window.CATALOGO_REGALOS || [], lista = document.getElementById('lista'), chips = document.getElementById('chips'), buscar = document.getElementById('buscar');
@@ -135,12 +136,14 @@
       html += '<div class="cat-grupo"><h2 class="display">' + c.t + '</h2><div class="grilla">' + its.map(function (i) {
         var x10 = / x10/.test(i.n) ? '<span class="x10">Pack x10</span>' : '';
         var img = i.i ? '<img src="../assets/img/productos/' + i.i + '" alt="' + i.n.replace(/"/g, '') + '" loading="lazy" width="300" height="300">' : '<div class="foto-lugar" style="aspect-ratio:1/1">Foto próximamente</div>';
-        return '<article class="prod">' + img + x10 + '<b>' + i.n + '</b><span class="precio-chico">' + i.p + '</span><a class="btn" target="_blank" rel="noopener" href="' + wa(i.n) + '">Pedir</a></article>';
+        return '<article class="prod">' + img + x10 + '<b>' + i.n + '</b><span class="precio-chico">' + i.p + '</span><button type="button" class="btn" data-prod="' + c.id + '|' + c.items.indexOf(i) + '">Agregar</button></article>';
       }).join('') + '</div></div>';
     });
     lista.innerHTML = total ? html : '<p class="cat-vacio">No encontramos ese producto. Escribinos por WhatsApp y te decimos si lo podemos hacer.</p>';
   }
   buscar.addEventListener('input', pintar); pintar();
+  lista.addEventListener('click', function (e) { var b = e.target.closest('[data-prod]'); if (!b) return; var k = b.getAttribute('data-prod').split('|');
+    var cat = C.filter(function (c) { return c.id === k[0]; })[0]; if (cat && window.agregarAlCarrito) window.agregarAlCarrito(cat.items[+k[1]]); });
 })();
 </script>
 </body>

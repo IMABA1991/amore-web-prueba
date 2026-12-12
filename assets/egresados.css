@@ -214,3 +214,23 @@
 .regalo-clientes>p{margin:0 0 14px;color:var(--suave);font-size:15px}
 .regalo-clientes .grilla{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
 .tema-empresas .prod{border-color:var(--arena)}
+/* Carrito de Regalos */
+.carrito-btn{position:fixed;left:18px;bottom:18px;z-index:41;display:none;align-items:center;gap:8px;min-height:54px;padding:0 18px;border:0;border-radius:999px;background:var(--bordo);color:#FFFFFF;font:inherit;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.carrito-btn.visible{display:inline-flex}
+.carrito-n{min-width:24px;height:24px;border-radius:999px;background:#FFFFFF;color:var(--bordo);display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 6px}
+.carrito-fondo{z-index:60}
+.carrito-caja{max-width:440px;max-height:90vh;overflow-y:auto}
+.c-precio{margin:0;font-family:'Unbounded',sans-serif;font-weight:800;font-size:22px;color:var(--bordo)}
+.c-lab{display:block;margin:10px 0 4px;font-size:13px;font-weight:700;color:var(--suave)}
+.c-sel{width:100%;min-height:46px;padding:0 12px;border:1.5px solid #E6CCD4;border-radius:10px;font:inherit;font-size:16px;background:#FFFFFF}
+.c-cant{display:flex;align-items:center;gap:8px}
+.c-cant button{width:44px;height:44px;border-radius:10px;border:1.5px solid #E6CCD4;background:#FFFFFF;font-size:20px;font-weight:800;cursor:pointer;color:var(--tinta)}
+.c-cant input{width:70px;min-height:44px;text-align:center;border:1.5px solid #E6CCD4;border-radius:10px;font:inherit;font-size:16px}
+.c-mini button{width:36px;height:36px;font-size:18px}.c-mini output{min-width:24px;text-align:center;font-weight:800}
+.c-ayuda{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--suave)}
+.c-agregar,.c-enviar{margin-top:14px;width:100%;min-height:50px}
+.c-seguir{margin-top:6px;width:100%;min-height:44px;border:0;background:none;font:inherit;font-weight:700;color:var(--suave);cursor:pointer}
+.c-fila{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #F0DDE2}
+.c-fila b{display:block;font-size:15px}.c-fila small{display:block;font-size:13px;color:var(--suave);margin-top:2px}.c-fila span{display:block;font-size:13px;margin-top:2px}
+.c-total{display:flex;justify-content:space-between;align-items:center;padding-top:12px;font-size:16px}
+.c-total b{font-family:'Unbounded',sans-serif;font-size:22px;color:var(--bordo)}
