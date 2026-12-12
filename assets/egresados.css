@@ -111,3 +111,11 @@
 .cierre-caja p{margin:0 0 22px;font-size:17px;line-height:1.6;color:var(--suave)}
 .eg .pie{background:linear-gradient(#3A302A,#0F0F0F)}
 @media (max-width:700px){.combo{flex-direction:column;gap:8px}.combo span{width:100%;max-width:300px}}
+
+.chip-combo{display:inline-block;margin-bottom:14px;padding:7px 14px;border-radius:999px;background:var(--bordo);color:#FFFFFF;font-family:'Unbounded',sans-serif;font-weight:700;font-size:12px;transform:rotate(-2deg)}
+.sec-bajada u{text-decoration-color:var(--bordo);text-decoration-thickness:3px;text-underline-offset:4px;font-weight:800;color:var(--tinta)}
+.combo em{font-style:normal;color:var(--bordo)}
+.regalos-curso{max-width:560px;margin:28px auto 0;background:var(--arena);border-radius:16px;padding:22px 24px;text-align:left}
+.regalos-curso h3{margin:0 0 10px;font-size:18px}
+.regalos-curso ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5}
+.regalos-curso p{margin:12px 0 0;font-size:13px;color:var(--suave)}
