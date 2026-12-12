@@ -53,7 +53,8 @@
 .linea-cuerpo small{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--bordo)}
 .linea-cuerpo h3{margin:0;font-size:22px}
 .linea-cuerpo p{margin:0;font-size:15px;line-height:1.55;color:var(--suave);flex-grow:1}
-.precio{font-size:20px;font-weight:800}.precio span{display:block;font-size:13px;font-weight:600;color:var(--suave)}
+.precio{font-family:'Unbounded',sans-serif;font-size:30px;font-weight:800;line-height:1.1;color:var(--tinta)}.precio span{display:block;margin-top:6px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;color:var(--suave)}
+.precio .cuota-label{display:block;font-family:'Manrope',sans-serif;font-size:13px;font-weight:800;letter-spacing:0;text-transform:none;color:var(--bordo);margin-bottom:2px}
 .letra-chica{margin:18px 0 0;font-size:13px;line-height:1.5;color:var(--suave)}
 
 /* Beneficios */
