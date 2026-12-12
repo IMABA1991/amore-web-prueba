@@ -209,3 +209,8 @@
 .tema-empresas .rubro .foto-lugar{aspect-ratio:1/1;font-size:12px}
 .tema-empresas .rubro{padding:12px}
 .talles-box .tabla th,.talles-box .tabla td{white-space:normal;text-align:left}
+.regalo-clientes{margin-top:28px}
+.regalo-clientes h3{margin:0 0 6px;font-size:20px}
+.regalo-clientes>p{margin:0 0 14px;color:var(--suave);font-size:15px}
+.regalo-clientes .grilla{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.tema-empresas .prod{border-color:var(--arena)}
