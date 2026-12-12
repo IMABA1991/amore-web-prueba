@@ -71,3 +71,18 @@ a{color:#1A1A1A}a:hover{color:#1B6B35}
 .wa-opcion{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 18px;border:1px solid #DADADA;border-radius:10px;text-decoration:none;color:#1A1A1A;font-weight:700;font-size:16px}
 .wa-opcion span{color:#1B6B35}
 .wa-flotante{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;padding:0;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+
+/* Menú fijo arriba al bajar */
+.top{position:sticky;top:0;z-index:30;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+[id]{scroll-margin-top:110px}
+@media (max-width:700px){
+ .topbar{padding-top:8px;padding-bottom:6px;gap:4px 16px}
+ .logo img{height:36px}
+ .nav{gap:20px}
+ .nav a{padding:8px 0;font-size:14px}
+ .nav .btn{min-height:38px;padding:0 14px;font-size:14px}
+}
+
+/* Botón para volver arriba */
+.arriba{position:fixed;right:23px;bottom:88px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid #D6D6D6;background:#FFFFFF;color:#1A1A1A;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s}
+.arriba.visible{opacity:1;pointer-events:auto}
