@@ -15,7 +15,7 @@
 .hero{position:relative;overflow:hidden;min-height:620px;display:flex;align-items:flex-end;color:#FFFFFF;background:#2A211C}
 .hero-fondo{position:absolute;inset:-6%;background-size:cover;background-position:center;animation:respira 18s ease-in-out infinite alternate}
 @keyframes respira{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-2%)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.15) 0%,rgba(20,14,10,.55) 55%,rgba(20,14,10,.85) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,14,10,.05) 0%,rgba(20,14,10,.35) 45%,rgba(20,14,10,.82) 100%)}
 .hero-cont{position:relative;z-index:1;padding-top:120px;padding-bottom:56px;display:flex;flex-direction:column;gap:18px;max-width:760px}
 .hero h1{margin:0;font-size:clamp(32px,5.4vw,60px);line-height:1.05}
 .hero p{margin:0;font-size:18px;line-height:1.6;color:#F3E9DF;max-width:600px}
