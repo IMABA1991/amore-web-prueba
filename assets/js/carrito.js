@@ -18,17 +18,28 @@
 
   // Talles según el producto. Cada remera del catálogo ya tiene su corte en el nombre.
   // Cuando un diseño use un producto base con varios cortes (prod.cortes), se elige corte y talle.
+  // Talles reales de cada producto (tabla de talles de amoresublimacion.com.ar/talles.html).
+  var T = function (a) { return a.map(function (x) { return 'T' + x; }); };
+  var TALLES = [
+    [/modal.*talle especial/i, T([6, 8, 10])],
+    [/24\.1.*talle especial/i, T([6, 8])],
+    [/modal.*(recto|ranglan unisex)/i, T([1, 2, 3, 4, 5, 6, 8, 10])],
+    [/(modal|spum).*entallad/i, T([1, 2, 3, 4, 5, 6, 8])],
+    [/24\.1 corte recto/i, T([1, 2, 3, 4, 5, 6, 8])],
+    [/24\.1 corte entallad/i, T([1, 2, 3, 4, 5])],
+    [/niño algodón 24\.1/i, T([4, 6, 8, 10, 12, 14, 16])],
+    [/niño (borde|ranglan)|ranglan niño/i, T([2, 4, 6, 8, 10, 12, 14])],
+    [/modal niño/i, T([2, 4, 6, 8, 10, 12, 14, 16])],
+    [/embarazada/i, T([1, 2, 3])],
+    [/body/i, T([0, 1, 2, 3, 4])]
+  ];
   function tallesDe(nombre) {
-    if (/talle especial/i.test(nombre)) return ['3XL', '4XL', '5XL'];
-    if (/remera/i.test(nombre) && /niñ/i.test(nombre)) return TALLES_REMERA.Infantil;
-    if (/remera/i.test(nombre) && /entallad/i.test(nombre)) return TALLES_REMERA.Entallada;
-    if (/remera/i.test(nombre)) return ['S', 'M', 'L', 'XL', 'XXL'];
+    for (var i = 0; i < TALLES.length; i++) if (TALLES[i][0].test(nombre)) return TALLES[i][1];
     return null;
   }
   function tipoTalle(nombre, prod) {
     if (prod && prod.cortes) return 'cortes';
     if (tallesDe(nombre)) return 'lista';
-    if (/body/i.test(nombre)) return 'bebe';
     return '';
   }
 
@@ -61,7 +72,8 @@
         '<label class="c-lab" for="c-talle">Talle</label><select id="c-talle" class="c-sel"></select>';
     } else if (tipo === 'lista') {
       html += '<label class="c-lab" for="c-talle">Talle</label><select id="c-talle" class="c-sel">' +
-        tallesDe(prod.n).map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select>';
+        tallesDe(prod.n).map(function (t) { return '<option>' + t + '</option>'; }).join('') + '</select>' +
+        '<a class="c-medidas" href="https://amoresublimacion.com.ar/talles.html" target="_blank" rel="noopener">Ver tabla de medidas</a>';
     } else if (tipo === 'bebe') {
       html += '<label class="c-lab" for="c-talle">Talle o edad</label><input id="c-talle" class="c-sel" placeholder="Ej.: 6 a 9 meses">';
     }

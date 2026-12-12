@@ -234,3 +234,4 @@
 .c-fila b{display:block;font-size:15px}.c-fila small{display:block;font-size:13px;color:var(--suave);margin-top:2px}.c-fila span{display:block;font-size:13px;margin-top:2px}
 .c-total{display:flex;justify-content:space-between;align-items:center;padding-top:12px;font-size:16px}
 .c-total b{font-family:'Unbounded',sans-serif;font-size:22px;color:var(--bordo)}
+.c-medidas{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--bordo)}
