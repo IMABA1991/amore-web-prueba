@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseñador con foto real (prueba) · AMORE Sublimación</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@400;500;600;700;800&family=Graduate&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/estilos.css?v=202612120517">
+<link rel="stylesheet" href="../../assets/egresados.css?v=202612120517">
+<style>
+.dzf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start;padding-top:28px;padding-bottom:64px}
+.dzf-vista{position:sticky;top:90px;background:#FFFFFF;border:1px solid #EFE3D6;border-radius:18px;padding:14px}
+.dzf-vista canvas{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 45%,#FFFFFF 0,#F1ECE6 100%);border-radius:12px}
+.dzf-panel{display:flex;flex-direction:column;gap:18px}
+.bloque{background:#FFFFFF;border:1px solid #EFE3D6;border-radius:16px;padding:18px}
+.bloque h2{margin:0 0 12px;font-size:17px;font-weight:800}
+.bloque label{display:block;font-size:13px;font-weight:700;color:var(--suave);margin:12px 0 6px}
+.bloque input{width:100%;min-height:44px;padding:0 12px;border:1px solid #D9C6B3;border-radius:10px;font:inherit;font-size:16px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #D9C6B3;background:#FFFFFF;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:var(--tinta)}
+.seg button[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#FFFFFF}
+.muestras{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.muestra{aspect-ratio:1/1;border-radius:50%;border:2px solid rgba(0,0,0,.15);cursor:pointer;padding:0;min-width:0}
+.muestra[aria-pressed="true"]{outline:3px solid var(--bordo);outline-offset:2px}
+.aviso-prueba{margin:0;padding:12px 14px;border-radius:12px;background:#FFF4D6;font-size:14px;line-height:1.5}
+.ayuda{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--suave)}
+@media (max-width:860px){.dzf{grid-template-columns:1fr}.dzf-vista{position:sticky;top:62px;z-index:5;padding:8px}.muestras{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}}
+</style>
+</head>
+<body class="eg">
+<header class="top">
+<div class="wrap topbar">
+<div style="display:flex;align-items:center;gap:14px">
+<a class="logo" href="../../" aria-label="AMORE Sublimación, inicio"><img src="../../assets/img/logo.jpg" alt="AMORE Sublimación" width="115" height="46"></a>
+</div>
+<nav class="nav" id="menu" aria-label="Egresados">
+<a class="solo-movil" href="../../">Inicio</a>
+<a href="../#lineas">Líneas</a>
+<a href="../#modelos">Modelos</a>
+<a href="../disenador/">Diseñador</a>
+<a href="../#proceso">Cómo trabajamos</a>
+<a href="../#preguntas">Preguntas</a>
+<button type="button" class="btn" data-whatsapp="Egresados">WhatsApp</button>
+</nav>
+</div>
+</header>
+<main class="wrap dzf">
+<div class="dzf-vista">
+<canvas id="lienzo" width="815" height="678" role="img" aria-label="Vista previa de la campera con los colores y textos elegidos"></canvas>
+<div class="seg" style="margin-top:10px;justify-content:center">
+<button type="button" data-grupo="vista" data-valor="frente" aria-pressed="true">Frente</button>
+<button type="button" data-grupo="vista" data-valor="espalda" aria-pressed="false">Espalda</button>
+</div>
+</div>
+<div class="dzf-panel">
+<p class="aviso-prueba"><b>Prueba:</b> diseñador hecho sobre la foto real de nuestra campera College. Los colores y los textos se dibujan encima de la tela.</p>
+<section class="bloque">
+<h2>1. Técnica</h2>
+<div class="seg">
+<button type="button" data-grupo="tecnica" data-valor="bordado" aria-pressed="true">Bordado</button>
+<button type="button" data-grupo="tecnica" data-valor="sublimado" aria-pressed="false">Sublimado</button>
+<button type="button" data-grupo="tecnica" data-valor="estampado" aria-pressed="false">Estampado</button>
+</div>
+<p class="ayuda">Bordado: con hilo y relieve. Sublimado: la tinta tiñe la tela. Estampado: una capa de tinta encima.</p>
+</section>
+<section class="bloque">
+<h2>2. Colores de la campera</h2>
+<label>Cuerpo</label><div class="muestras"><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#F5F5F5" aria-pressed="false" aria-label="Blanco" title="Blanco" style="background:#F5F5F5"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#D9D9D9" aria-pressed="false" aria-label="Gris" title="Gris" style="background:#D9D9D9"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#5A5A5A" aria-pressed="false" aria-label="Gris oscuro" title="Gris oscuro" style="background:#5A5A5A"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#1E1E1E" aria-pressed="false" aria-label="Negro" title="Negro" style="background:#1E1E1E"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#1E3A8A" aria-pressed="true" aria-label="Azul marino" title="Azul marino" style="background:#1E3A8A"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#2E5BD8" aria-pressed="false" aria-label="Azul francia" title="Azul francia" style="background:#2E5BD8"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#8EC5EC" aria-pressed="false" aria-label="Celeste" title="Celeste" style="background:#8EC5EC"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#C62828" aria-pressed="false" aria-label="Rojo" title="Rojo" style="background:#C62828"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#7A1F2B" aria-pressed="false" aria-label="Bordó" title="Bordó" style="background:#7A1F2B"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#1E7A3C" aria-pressed="false" aria-label="Verde" title="Verde" style="background:#1E7A3C"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#5FC4B0" aria-pressed="false" aria-label="Verde agua" title="Verde agua" style="background:#5FC4B0"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#F4CE3B" aria-pressed="false" aria-label="Amarillo" title="Amarillo" style="background:#F4CE3B"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#EE7B2C" aria-pressed="false" aria-label="Naranja" title="Naranja" style="background:#EE7B2C"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#F2A1C0" aria-pressed="false" aria-label="Rosa" title="Rosa" style="background:#F2A1C0"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#B39DDB" aria-pressed="false" aria-label="Lila" title="Lila" style="background:#B39DDB"></button><button type="button" class="muestra" data-grupo="cuerpo" data-valor="#6A3FA0" aria-pressed="false" aria-label="Violeta" title="Violeta" style="background:#6A3FA0"></button></div>
+<label>Mangas y bolsillos</label><div class="muestras"><button type="button" class="muestra" data-grupo="mangas" data-valor="#F5F5F5" aria-pressed="false" aria-label="Blanco" title="Blanco" style="background:#F5F5F5"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#D9D9D9" aria-pressed="true" aria-label="Gris" title="Gris" style="background:#D9D9D9"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#5A5A5A" aria-pressed="false" aria-label="Gris oscuro" title="Gris oscuro" style="background:#5A5A5A"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#1E1E1E" aria-pressed="false" aria-label="Negro" title="Negro" style="background:#1E1E1E"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#1E3A8A" aria-pressed="false" aria-label="Azul marino" title="Azul marino" style="background:#1E3A8A"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#2E5BD8" aria-pressed="false" aria-label="Azul francia" title="Azul francia" style="background:#2E5BD8"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#8EC5EC" aria-pressed="false" aria-label="Celeste" title="Celeste" style="background:#8EC5EC"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#C62828" aria-pressed="false" aria-label="Rojo" title="Rojo" style="background:#C62828"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#7A1F2B" aria-pressed="false" aria-label="Bordó" title="Bordó" style="background:#7A1F2B"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#1E7A3C" aria-pressed="false" aria-label="Verde" title="Verde" style="background:#1E7A3C"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#5FC4B0" aria-pressed="false" aria-label="Verde agua" title="Verde agua" style="background:#5FC4B0"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#F4CE3B" aria-pressed="false" aria-label="Amarillo" title="Amarillo" style="background:#F4CE3B"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#EE7B2C" aria-pressed="false" aria-label="Naranja" title="Naranja" style="background:#EE7B2C"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#F2A1C0" aria-pressed="false" aria-label="Rosa" title="Rosa" style="background:#F2A1C0"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#B39DDB" aria-pressed="false" aria-label="Lila" title="Lila" style="background:#B39DDB"></button><button type="button" class="muestra" data-grupo="mangas" data-valor="#6A3FA0" aria-pressed="false" aria-label="Violeta" title="Violeta" style="background:#6A3FA0"></button></div>
+<label>Cuello, puños y cintura</label><div class="muestras"><button type="button" class="muestra" data-grupo="ribs" data-valor="#F5F5F5" aria-pressed="false" aria-label="Blanco" title="Blanco" style="background:#F5F5F5"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#D9D9D9" aria-pressed="true" aria-label="Gris" title="Gris" style="background:#D9D9D9"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#5A5A5A" aria-pressed="false" aria-label="Gris oscuro" title="Gris oscuro" style="background:#5A5A5A"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#1E1E1E" aria-pressed="false" aria-label="Negro" title="Negro" style="background:#1E1E1E"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#1E3A8A" aria-pressed="false" aria-label="Azul marino" title="Azul marino" style="background:#1E3A8A"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#2E5BD8" aria-pressed="false" aria-label="Azul francia" title="Azul francia" style="background:#2E5BD8"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#8EC5EC" aria-pressed="false" aria-label="Celeste" title="Celeste" style="background:#8EC5EC"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#C62828" aria-pressed="false" aria-label="Rojo" title="Rojo" style="background:#C62828"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#7A1F2B" aria-pressed="false" aria-label="Bordó" title="Bordó" style="background:#7A1F2B"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#1E7A3C" aria-pressed="false" aria-label="Verde" title="Verde" style="background:#1E7A3C"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#5FC4B0" aria-pressed="false" aria-label="Verde agua" title="Verde agua" style="background:#5FC4B0"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#F4CE3B" aria-pressed="false" aria-label="Amarillo" title="Amarillo" style="background:#F4CE3B"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#EE7B2C" aria-pressed="false" aria-label="Naranja" title="Naranja" style="background:#EE7B2C"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#F2A1C0" aria-pressed="false" aria-label="Rosa" title="Rosa" style="background:#F2A1C0"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#B39DDB" aria-pressed="false" aria-label="Lila" title="Lila" style="background:#B39DDB"></button><button type="button" class="muestra" data-grupo="ribs" data-valor="#6A3FA0" aria-pressed="false" aria-label="Violeta" title="Violeta" style="background:#6A3FA0"></button></div>
+<label>Rayas</label><div class="muestras"><button type="button" class="muestra" data-grupo="rayas" data-valor="#F5F5F5" aria-pressed="false" aria-label="Blanco" title="Blanco" style="background:#F5F5F5"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#D9D9D9" aria-pressed="false" aria-label="Gris" title="Gris" style="background:#D9D9D9"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#5A5A5A" aria-pressed="false" aria-label="Gris oscuro" title="Gris oscuro" style="background:#5A5A5A"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#1E1E1E" aria-pressed="false" aria-label="Negro" title="Negro" style="background:#1E1E1E"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#1E3A8A" aria-pressed="true" aria-label="Azul marino" title="Azul marino" style="background:#1E3A8A"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#2E5BD8" aria-pressed="false" aria-label="Azul francia" title="Azul francia" style="background:#2E5BD8"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#8EC5EC" aria-pressed="false" aria-label="Celeste" title="Celeste" style="background:#8EC5EC"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#C62828" aria-pressed="false" aria-label="Rojo" title="Rojo" style="background:#C62828"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#7A1F2B" aria-pressed="false" aria-label="Bordó" title="Bordó" style="background:#7A1F2B"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#1E7A3C" aria-pressed="false" aria-label="Verde" title="Verde" style="background:#1E7A3C"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#5FC4B0" aria-pressed="false" aria-label="Verde agua" title="Verde agua" style="background:#5FC4B0"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#F4CE3B" aria-pressed="false" aria-label="Amarillo" title="Amarillo" style="background:#F4CE3B"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#EE7B2C" aria-pressed="false" aria-label="Naranja" title="Naranja" style="background:#EE7B2C"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#F2A1C0" aria-pressed="false" aria-label="Rosa" title="Rosa" style="background:#F2A1C0"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#B39DDB" aria-pressed="false" aria-label="Lila" title="Lila" style="background:#B39DDB"></button><button type="button" class="muestra" data-grupo="rayas" data-valor="#6A3FA0" aria-pressed="false" aria-label="Violeta" title="Violeta" style="background:#6A3FA0"></button></div>
+</section>
+<section class="bloque">
+<h2>3. Textos</h2>
+<label for="t-nombre">Nombre (frente, en el pecho)</label><input id="t-nombre" data-texto="nombre" value="Sofi" maxlength="14">
+<label for="t-arco">Arriba en la espalda</label><input id="t-arco" data-texto="arco" value="EGRESADOS" maxlength="16">
+<label for="t-numero">Número o año (espalda)</label><input id="t-numero" data-texto="numero" value="27" maxlength="4">
+<label for="t-curso">Curso o colegio (espalda)</label><input id="t-curso" data-texto="curso" value="6° A" maxlength="20">
+<label>Color del texto</label><div class="muestras"><button type="button" class="muestra" data-grupo="texto" data-valor="#FFFFFF" aria-pressed="true" aria-label="Blanco" title="Blanco" style="background:#FFFFFF"></button><button type="button" class="muestra" data-grupo="texto" data-valor="#1E1E1E" aria-pressed="false" aria-label="Negro" title="Negro" style="background:#1E1E1E"></button><button type="button" class="muestra" data-grupo="texto" data-valor="#D4AF37" aria-pressed="false" aria-label="Dorado" title="Dorado" style="background:#D4AF37"></button><button type="button" class="muestra" data-grupo="texto" data-valor="#C0C0C0" aria-pressed="false" aria-label="Plateado" title="Plateado" style="background:#C0C0C0"></button><button type="button" class="muestra" data-grupo="texto" data-valor="#C62828" aria-pressed="false" aria-label="Rojo" title="Rojo" style="background:#C62828"></button><button type="button" class="muestra" data-grupo="texto" data-valor="#1E3A8A" aria-pressed="false" aria-label="Azul marino" title="Azul marino" style="background:#1E3A8A"></button></div>
+</section>
+<button type="button" class="btn" data-whatsapp="Egresados, armé un diseño en el diseñador con foto">Quiero este diseño</button>
+</div>
+</main>
+<footer class="pie">
+<div class="wrap pie-cont">
+<div class="pie-links">
+<a href="https://amoresublimacion.com.ar/legales.html#terminos">Términos y condiciones</a>
+<a href="https://amoresublimacion.com.ar/legales.html#cambios">Cambios, devoluciones y garantía</a>
+<a href="https://amoresublimacion.com.ar/legales.html#privacidad">Política de privacidad</a>
+<a href="https://amoresublimacion.com.ar/arrepentimiento.html">Botón de arrepentimiento</a>
+<a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los consumidores</a>
+</div>
+<p class="pie-legal">AMORE Sublimación · Titular: Iván Marcelo Aballay · Responsable Monotributo · Domicilio fiscal: Lima 3618, José C. Paz, Provincia de Buenos Aires · Consultas: lunes a viernes de 9 a 18 h · © 2026 AMORE Sublimación.</p>
+</div>
+</footer>
+<button type="button" class="btn wa-flotante" data-whatsapp="Egresados" aria-label="Escribinos por WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg></button>
+<script src="../../assets/js/whatsapp.js?v=202612120517"></script>
+<script src="../../assets/js/arriba.js?v=202612120517"></script>
+<script src="../../assets/js/menu.js?v=202612120517"></script>
+<script src="../../assets/js/disenador-foto.js?v=202612120517"></script>
+</body>
+</html>
