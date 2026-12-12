@@ -136,3 +136,6 @@
 .tabla tr:first-child th[scope="row"]{background:#6E1723;color:#FFFFFF}
 .tabla tr:nth-child(3) td{background:#FFFAF5}
 .tabla tr+tr td,.tabla tr+tr th{border-top:1px solid #F0E4D8}
+.lineas-sec{background:linear-gradient(#E3F1E6,#F4FAF5)}
+.chip-verde{display:inline-block;margin-bottom:14px;padding:7px 14px;border-radius:999px;background:var(--verde);color:#FFFFFF;font-family:'Unbounded',sans-serif;font-weight:700;font-size:12px;transform:rotate(-2deg)}
+.lineas-sec .linea{border-color:#CFE3D4}
