@@ -94,10 +94,6 @@
 .faq summary::after{content:"+";float:right;color:var(--bordo);font-size:20px;line-height:1}
 .faq details[open] summary::after{content:"–"}
 .faq p{margin:0 0 16px;font-size:15px;line-height:1.6;color:var(--suave)}
-.tabla{overflow-x:auto;margin:6px 0 16px}
-.tabla table{border-collapse:collapse;width:100%;font-size:14px;text-align:center}
-.tabla th,.tabla td{padding:8px 6px;border-bottom:1px solid #EFE3D6;white-space:nowrap}
-.tabla caption{text-align:left;font-weight:800;font-size:14px;padding:6px 0}
 
 /* Promotores */
 .promos{display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
@@ -131,3 +127,12 @@
 .redes-botones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .btn-red{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:1.5px solid var(--verde);background:#FFFFFF;color:var(--verde);font-weight:700;font-size:15px;text-decoration:none}
 .btn-red:hover{background:var(--verde);color:#FFFFFF}
+.tabla{overflow-x:auto;margin:8px 0 20px;border:1.5px solid #D9C6B3;border-radius:12px;background:#FFFFFF}
+.tabla table{border-collapse:collapse;width:100%;font-size:14px;text-align:center}
+.tabla caption{caption-side:top;text-align:left;padding:10px 14px;background:var(--arena);font-weight:800;font-size:14px;color:var(--tinta);border-bottom:1.5px solid #D9C6B3}
+.tabla th,.tabla td{padding:9px 8px;white-space:nowrap;border-right:1px solid #F0E4D8}
+.tabla tr:first-child th,.tabla tr:first-child td{background:var(--bordo);color:#FFFFFF;font-weight:800}
+.tabla th[scope="row"]{background:#FBF3EA;color:var(--tinta);font-weight:800;text-align:left;padding-left:14px}
+.tabla tr:first-child th[scope="row"]{background:#6E1723;color:#FFFFFF}
+.tabla tr:nth-child(3) td{background:#FFFAF5}
+.tabla tr+tr td,.tabla tr+tr th{border-top:1px solid #F0E4D8}
