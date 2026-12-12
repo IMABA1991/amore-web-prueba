@@ -195,3 +195,5 @@
 .panel-btn{align-self:flex-start}
 @media (min-width:900px){.circulos{justify-content:center}}
 .panel-deporte .rubros{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:640px}
+.panel-precio small{display:block;font-size:13px;font-weight:700;color:var(--suave)}
+.panel-precio b{font-family:'Unbounded',sans-serif;font-size:28px;color:var(--bordo)}
