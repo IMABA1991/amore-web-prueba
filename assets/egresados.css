@@ -116,8 +116,13 @@
 .chip-combo{display:inline-block;margin-bottom:14px;padding:7px 14px;border-radius:999px;background:var(--bordo);color:#FFFFFF;font-family:'Unbounded',sans-serif;font-weight:700;font-size:12px;transform:rotate(-2deg)}
 .sec-bajada u{text-decoration-color:var(--bordo);text-decoration-thickness:3px;text-underline-offset:4px;font-weight:800;color:var(--tinta)}
 .combo em{font-style:normal;color:var(--bordo)}
-.regalos-curso{max-width:560px;margin:28px auto 0;background:var(--arena);border-radius:16px;padding:22px 24px;text-align:left}
-.regalos-curso h3{margin:0 0 10px;font-size:18px}
-.regalos-curso ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5}
-.regalos-curso p{margin:12px 0 0;font-size:13px;color:var(--suave)}
 .tira-cartel{margin:0 0 12px;text-align:center;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--suave)}
+.regalos{background:var(--bordo);color:#FFFFFF}
+.regalos-cont{padding-top:64px;padding-bottom:64px;text-align:center}
+.regalos-chip{display:inline-block;padding:7px 14px;border-radius:999px;background:#FFFFFF;color:var(--bordo);font-family:'Unbounded',sans-serif;font-weight:700;font-size:12px;transform:rotate(-2deg)}
+.regalos h2{margin:14px 0 32px;font-size:clamp(30px,5vw,48px);line-height:1.1}
+.regalos-grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:980px;margin:0 auto}
+.regalo{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:28px 22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.regalo h3{margin:0;font-size:21px;font-weight:800}
+.regalo p{margin:0;font-size:15px;line-height:1.5;color:#F7DCE0}
+.regalos-nota{margin:24px 0 0;font-size:14px;color:#F7DCE0}
