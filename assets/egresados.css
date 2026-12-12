@@ -22,6 +22,7 @@
 .hero .chip{align-self:flex-start;padding:7px 14px;border-radius:999px;background:var(--bordo);font-family:'Unbounded',sans-serif;font-weight:700;font-size:12px;transform:rotate(-3deg)}
 .hero-botones{display:flex;flex-wrap:wrap;gap:12px;padding-top:6px}
 .btn-claro{background:#FFFFFF;color:var(--tinta)}.btn-claro:hover{background:#F1E8DE;color:var(--tinta)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .nota-clip{position:absolute;z-index:1;right:16px;top:16px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.85);color:#1F1A17}
 
 /* Tira de fotos que se desplaza sola */
