@@ -182,3 +182,16 @@
 .tema-empresas .lineas-sec{background:linear-gradient(#ECEDEE,#F7F7F6)}
 .tema-empresas .chip-verde{background:var(--bordo)}
 .tema-regalos .lineas-sec{background:linear-gradient(#FBE3E8,#FFF6F7)}
+/* Deportes: fila de círculos */
+.circulos{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.circulo{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font:inherit;color:var(--tinta);min-width:76px}
+.circulo-ico{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#FFFFFF;border:2px solid var(--arena);color:var(--bordo);transition:background .15s,color .15s}
+.circulo-nom{font-size:13px;font-weight:800}
+.circulo[aria-selected="true"] .circulo-ico{background:var(--bordo);border-color:var(--bordo);color:#FFFFFF}
+.panel-deporte{margin-top:18px;background:#FFFFFF;border:1px solid var(--arena);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.panel-cab h3{margin:0 0 4px;font-size:26px}.panel-cab p{margin:0;color:var(--suave);font-size:15px}
+.prendas{display:flex;flex-wrap:wrap;gap:8px}
+.prendas span{padding:8px 14px;border-radius:999px;background:var(--arena);font-weight:700;font-size:14px}
+.panel-btn{align-self:flex-start}
+@media (min-width:900px){.circulos{justify-content:center}}
+.panel-deporte .rubros{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:640px}
