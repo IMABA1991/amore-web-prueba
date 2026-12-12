@@ -126,3 +126,8 @@
 .regalo h3{margin:0;font-size:21px;font-weight:800}
 .regalo p{margin:0;font-size:15px;line-height:1.5;color:#F7DCE0}
 .regalos-nota{margin:24px 0 0;font-size:14px;color:#F7DCE0}
+.redes{margin-top:28px;padding-top:24px;border-top:1px solid #E3D2C1}
+.redes p{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--tinta)}
+.redes-botones{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn-red{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:1.5px solid var(--verde);background:#FFFFFF;color:var(--verde);font-weight:700;font-size:15px;text-decoration:none}
+.btn-red:hover{background:var(--verde);color:#FFFFFF}
