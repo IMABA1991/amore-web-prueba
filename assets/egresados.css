@@ -116,7 +116,7 @@
 .chip-combo{display:inline-block;margin-bottom:14px;padding:7px 14px;border-radius:999px;background:var(--bordo);color:#FFFFFF;font-family:'Unbounded',sans-serif;font-weight:700;font-size:12px;transform:rotate(-2deg)}
 .sec-bajada u{text-decoration-color:var(--bordo);text-decoration-thickness:3px;text-underline-offset:4px;font-weight:800;color:var(--tinta)}
 .combo em{font-style:normal;color:var(--bordo)}
-.tira-cartel{margin:0 0 12px;text-align:center;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--suave)}
+.tira-cartel{display:table;margin:0 auto 14px;padding:8px 18px;border-radius:999px;background:var(--tinta);color:#FFFFFF;font-family:'Unbounded',sans-serif;font-size:13px;font-weight:700;letter-spacing:.3px;text-align:center}
 .regalos{background:var(--bordo);color:#FFFFFF}
 .regalos-cont{padding-top:64px;padding-bottom:64px;text-align:center}
 .regalos-chip{display:inline-block;padding:7px 14px;border-radius:999px;background:#FFFFFF;color:var(--bordo);font-family:'Unbounded',sans-serif;font-weight:700;font-size:12px;transform:rotate(-2deg)}
