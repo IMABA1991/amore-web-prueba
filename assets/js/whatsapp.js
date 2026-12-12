@@ -28,7 +28,17 @@
   function abrir() { fondo.classList.add('abierto'); }
   function cerrar() { fondo.classList.remove('abierto'); }
 
-  document.querySelectorAll('[data-whatsapp]').forEach(function (b) { b.addEventListener('click', abrir); });
+  // En una subpágina el tema ya se sabe: data-whatsapp="Egresados" abre el chat directo, sin preguntar.
+  document.querySelectorAll('[data-whatsapp]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var tema = b.getAttribute('data-whatsapp');
+      if (tema) {
+        window.open('https://wa.me/' + NUMERO + '?text=' + encodeURIComponent('Hola, quiero consultar por ' + tema + '.'), '_blank', 'noopener');
+      } else {
+        abrir();
+      }
+    });
+  });
   fondo.querySelector('.wa-cerrar').addEventListener('click', cerrar);
   fondo.addEventListener('click', function (e) { if (e.target === fondo) cerrar(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
