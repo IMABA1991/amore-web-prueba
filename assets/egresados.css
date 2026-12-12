@@ -120,3 +120,4 @@
 .regalos-curso h3{margin:0 0 10px;font-size:18px}
 .regalos-curso ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5}
 .regalos-curso p{margin:12px 0 0;font-size:13px;color:var(--suave)}
+.tira-cartel{margin:0 0 12px;text-align:center;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--suave)}
