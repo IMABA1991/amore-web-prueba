@@ -22,7 +22,7 @@
   var T = function (a) { return a.map(function (x) { return 'T' + x; }); };
   var TALLES = [
     [/modal.*talle especial/i, T([6, 8, 10])],
-    [/24\.1.*talle especial/i, T([6, 8])],
+    [/24\.1.*talle especial/i, T([6, 8, 10])],
     [/modal.*(recto|ranglan unisex)/i, T([1, 2, 3, 4, 5, 6, 8, 10])],
     [/(modal|spum).*entallad/i, T([1, 2, 3, 4, 5, 6, 8])],
     [/24\.1 corte recto/i, T([1, 2, 3, 4, 5, 6, 8])],
