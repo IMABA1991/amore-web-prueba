@@ -37,6 +37,12 @@
     for (var i = 0; i < TALLES.length; i++) if (TALLES[i][0].test(nombre)) return TALLES[i][1];
     return null;
   }
+  // Cortes del producto: lista (usa TALLES_REMERA) o un objeto { corte: [talles] } con los talles reales.
+  function tallesCorte(prod, corte) {
+    if (prod.cortes && !Array.isArray(prod.cortes)) return prod.cortes[corte] || [];
+    return TALLES_REMERA[corte] || [];
+  }
+  function listaCortes(prod) { return Array.isArray(prod.cortes) ? prod.cortes : Object.keys(prod.cortes); }
   function tipoTalle(nombre, prod) {
     if (prod && prod.cortes) return 'cortes';
     if (tallesDe(nombre)) return 'lista';
@@ -65,10 +71,11 @@
     var tipo = tipoTalle(prod.n, prod);
     var html = '<div class="wa-caja carrito-caja" role="dialog" aria-modal="true" aria-labelledby="c-tit">' +
       '<div class="wa-cab"><p id="c-tit">' + esc(prod.n) + '</p><button type="button" class="wa-cerrar" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
-      '<p class="c-precio">' + esc(prod.p) + '</p>';
+      '<p class="c-precio">' + (prod.cotizar ? 'A cotizar' : esc(prod.p)) + '</p>' +
+      (prod.cotizar ? '<p class="c-ayuda">Este producto no tiene precio fijo: depende del trabajo. Lo agregás al carrito y te pasamos el presupuesto por WhatsApp.</p>' : '');
     if (tipo === 'cortes') {
       html += '<label class="c-lab" for="c-corte">Corte</label><select id="c-corte" class="c-sel">' +
-        prod.cortes.map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select>' +
+        listaCortes(prod).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '</select>' +
         '<label class="c-lab" for="c-talle">Talle</label><select id="c-talle" class="c-sel"></select>';
     } else if (tipo === 'lista') {
       html += '<label class="c-lab" for="c-talle">Talle</label><select id="c-talle" class="c-sel">' +
@@ -78,19 +85,21 @@
       html += '<label class="c-lab" for="c-talle">Talle o edad</label><input id="c-talle" class="c-sel" placeholder="Ej.: 6 a 9 meses">';
     }
     html += '<label class="c-lab" for="c-cant">Cantidad</label><div class="c-cant"><button type="button" data-d="-1" aria-label="Menos">−</button><input id="c-cant" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-d="1" aria-label="Más">+</button></div>' +
-      '<label class="c-lab" for="c-nota">Texto o idea para personalizar (opcional)</label><input id="c-nota" class="c-sel" placeholder="Ej.: nombre, frase o fecha">' +
+      (prod.cotizar
+        ? '<label class="c-lab" for="c-nota">Contanos qué querés estampar</label><textarea id="c-nota" class="c-sel c-area" rows="3" placeholder="Ej.: logo de mi negocio en el pecho y frase en la espalda"></textarea>'
+        : '<label class="c-lab" for="c-nota">Texto o idea para personalizar (opcional)</label><input id="c-nota" class="c-sel" placeholder="Ej.: nombre, frase o fecha">') +
       '<p class="c-ayuda">La foto o el diseño nos lo mandás por WhatsApp al confirmar el pedido.</p>' +
       '<button type="button" class="btn c-agregar">Agregar al carrito</button></div>';
     fondo.innerHTML = html; fondo.classList.add('abierto');
     var corte = fondo.querySelector('#c-corte'), talle = fondo.querySelector('#c-talle'), cant = fondo.querySelector('#c-cant');
-    function llenarTalles() { talle.innerHTML = TALLES_REMERA[corte.value].map(function (t) { return '<option>' + t + '</option>'; }).join(''); }
+    function llenarTalles() { talle.innerHTML = tallesCorte(prod, corte.value).map(function (t) { return '<option>' + t + '</option>'; }).join(''); }
     if (corte) { corte.addEventListener('change', llenarTalles); llenarTalles(); }
     fondo.querySelector('.wa-cerrar').addEventListener('click', cerrar);
     fondo.querySelectorAll('.c-cant button').forEach(function (b) {
       b.addEventListener('click', function () { cant.value = Math.max(1, (parseInt(cant.value, 10) || 1) + parseInt(b.getAttribute('data-d'), 10)); });
     });
     fondo.querySelector('.c-agregar').addEventListener('click', function () {
-      var it = { n: prod.n, p: precioNum(prod.p), c: Math.max(1, parseInt(cant.value, 10) || 1),
+      var it = { n: prod.n, p: prod.cotizar ? 0 : precioNum(prod.p), q: !!prod.cotizar, c: Math.max(1, parseInt(cant.value, 10) || 1),
         corte: corte ? corte.value : '', talle: talle ? talle.value.trim() : '', nota: fondo.querySelector('#c-nota').value.trim(), d: prod.d || '' };
       var igual = carrito.filter(function (x) { return x.n === it.n && x.corte === it.corte && x.talle === it.talle && x.nota === it.nota && x.d === it.d; })[0];
       if (igual) igual.c += it.c; else carrito.push(it);
@@ -100,15 +109,19 @@
 
   // ---------- Carrito ----------
   function verCarrito() {
-    var total = carrito.reduce(function (a, i) { return a + i.p * i.c; }, 0);
+    var total = carrito.reduce(function (a, i) { return a + (i.q ? 0 : i.p * i.c); }, 0);
+    var aCotizar = carrito.filter(function (i) { return i.q; }).length;
+    var conPrecio = carrito.length - aCotizar;
     var filas = carrito.map(function (i, k) {
       var det = [i.d && ('Diseño: ' + i.d), i.corte && ('Corte ' + i.corte), i.talle && ('Talle ' + i.talle), i.nota && ('“' + i.nota + '”')].filter(Boolean).join(' · ');
-      return '<div class="c-fila"><div><b>' + esc(i.n) + '</b>' + (det ? '<small>' + esc(det) + '</small>' : '') + '<span>' + plata(i.p) + ' c/u</span></div>' +
+      return '<div class="c-fila"><div><b>' + esc(i.n) + '</b>' + (det ? '<small>' + esc(det) + '</small>' : '') + '<span>' + (i.q ? 'A cotizar' : plata(i.p) + ' c/u') + '</span></div>' +
         '<div class="c-cant c-mini"><button type="button" data-k="' + k + '" data-d="-1" aria-label="Menos">−</button><output>' + i.c + '</output><button type="button" data-k="' + k + '" data-d="1" aria-label="Más">+</button></div></div>';
     }).join('');
     fondo.innerHTML = '<div class="wa-caja carrito-caja" role="dialog" aria-modal="true" aria-labelledby="c-tit">' +
       '<div class="wa-cab"><p id="c-tit">Tu carrito</p><button type="button" class="wa-cerrar" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
-      (carrito.length ? filas + '<div class="c-total"><span>Total</span><b>' + plata(total) + '</b></div>' +
+      (carrito.length ? filas +
+        (conPrecio ? '<div class="c-total"><span>' + (aCotizar ? 'Total sin lo que va a cotizar' : 'Total') + '</span><b>' + plata(total) + '</b></div>' : '') +
+        (aCotizar ? '<p class="c-ayuda c-cotiza">' + (aCotizar === 1 ? 'Un producto va' : aCotizar + ' productos van') + ' a cotizar: te pasamos el precio por WhatsApp.</p>' : '') +
         '<p class="c-ayuda">No se cobra nada acá: el pedido te llega por WhatsApp y coordinamos el pago, el diseño y la entrega.</p>' +
         '<button type="button" class="btn c-enviar">Enviar pedido por WhatsApp</button><button type="button" class="c-seguir">Seguir comprando</button>'
         : '<p class="c-ayuda">Todavía no agregaste productos.</p>') + '</div>';
@@ -126,9 +139,11 @@
     if (env) env.addEventListener('click', function () {
       var lineas = carrito.map(function (i) {
         var det = [i.d && ('diseño "' + i.d + '"'), i.corte && ('corte ' + i.corte.toLowerCase()), i.talle && ('talle ' + i.talle), i.nota && ('texto: ' + i.nota)].filter(Boolean).join(', ');
-        return '• ' + i.c + ' x ' + i.n + (det ? ' (' + det + ')' : '') + ' — ' + plata(i.p * i.c);
+        return '• ' + i.c + ' x ' + i.n + (det ? ' (' + det + ')' : '') + ' — ' + (i.q ? 'A COTIZAR' : plata(i.p * i.c));
       });
-      var msg = 'Hola, tengo este carrito listo para comprar:\n' + lineas.join('\n') + '\nTotal: ' + plata(total);
+      var msg = 'Hola, tengo este carrito listo para comprar:\n' + lineas.join('\n') +
+        (conPrecio ? '\n' + (aCotizar ? 'Total sin lo que va a cotizar: ' : 'Total: ') + plata(total) : '') +
+        (aCotizar ? '\nNecesito presupuesto para lo que dice A COTIZAR.' : '');
       window.open('https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
   }

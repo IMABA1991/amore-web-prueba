@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remeras blancas · Tienda de prueba · AMORE Sublimación</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilos.css?v=202612141815">
+<link rel="stylesheet" href="../assets/egresados.css?v=202612141815">
+</head>
+<body class="eg tema-regalos">
+
+<p class="prueba-aviso">Página de prueba del carrito · no es la tienda publicada</p>
+
+<header class="top">
+<div class="wrap topbar">
+<a class="logo" href="../" aria-label="AMORE Sublimación, inicio"><img src="../assets/img/logo.jpg" alt="AMORE Sublimación" width="115" height="46"></a>
+<nav class="nav" id="menu" aria-label="Tienda">
+<a class="solo-movil" href="../">Inicio</a>
+<a href="#precio-fijo">Remeras</a>
+<a href="#a-cotizar">A medida</a>
+<a href="#como">Cómo comprar</a>
+<button type="button" class="btn" data-whatsapp="Regalos">WhatsApp</button>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="wrap sec" id="como" style="padding-bottom:8px">
+<h2 class="sec-titulo display">Remeras blancas personalizadas</h2>
+<p class="sec-bajada">Armás tu carrito, nos lo mandás por WhatsApp y coordinamos el diseño, el pago y la entrega. Acá no se cobra nada.</p>
+</section>
+
+<section class="wrap" id="precio-fijo" style="padding-bottom:40px">
+<div class="cat-grupo"><h2 class="display">Con precio fijo</h2>
+<p class="sec-bajada">Estampado con un diseño de nuestro catálogo, o con tu nombre, frase o fecha.</p>
+<div class="grilla" id="grilla-fija"></div></div>
+</section>
+
+<section class="wrap" id="a-cotizar" style="padding-bottom:72px">
+<div class="cat-grupo"><h2 class="display">A medida · a cotizar</h2>
+<p class="sec-bajada">Cada trabajo es distinto: lo agregás al carrito, nos contás la idea y te pasamos el presupuesto antes de hacerlo.</p>
+<div class="grilla" id="grilla-cotizar"></div></div>
+<p class="letra-chica">Precios finales en pesos, con impuestos incluidos. Remeras de modal blancas, talles de adulto.</p>
+</section>
+</main>
+
+<footer class="pie">
+<div class="wrap pie-cont">
+<div class="pie-links">
+<a href="https://amoresublimacion.com.ar/legales.html#terminos">Términos y condiciones</a>
+<a href="https://amoresublimacion.com.ar/legales.html#cambios">Cambios, devoluciones y garantía</a>
+<a href="https://amoresublimacion.com.ar/legales.html#privacidad">Política de privacidad</a>
+<a href="https://amoresublimacion.com.ar/arrepentimiento.html">Botón de arrepentimiento</a>
+</div>
+<p class="pie-legal">AMORE Sublimación · © 2026</p>
+</div>
+</footer>
+
+<button type="button" class="btn wa-flotante" data-whatsapp="Regalos" aria-label="Escribinos por WhatsApp">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
+</button>
+
+<script src="../assets/js/whatsapp.js?v=202612141815"></script>
+<script src="../assets/js/arriba.js?v=202612141815"></script>
+<script src="../assets/js/menu.js?v=202612141815"></script>
+<script src="../assets/js/carrito.js?v=202612141815"></script>
+<script>
+(function () {
+  // Precios: Sheet "Precios página web" (carpeta FINANZAS), 14/12/2026.
+  var CORTES_ADULTO = {
+    'Recta': ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T8', 'T10'],
+    'Entallada': ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T8']
+  };
+  var FIJOS = [
+    { n: 'Remera de Modal Blanca Corte Recto', p: '$13.000', i: '354029203.webp' },
+    { n: 'Remera Modal Blanca Corte Entallado', p: '$13.000', i: '354028540.webp' },
+    { n: 'Remera de Modal · Unisex Talle Especial', p: '$15.000', i: '354036775.webp' }
+  ];
+  var COTIZAR = [
+    { n: 'Remera blanca con tu logo', p: 'A cotizar', cotizar: true, cortes: CORTES_ADULTO, i: '354029203.webp', logo: true,
+      t: 'Tu logo o el de tu negocio. Nos mandás el archivo por WhatsApp.' },
+    { n: 'Remera blanca 100% personalizada', p: 'A cotizar', cotizar: true, cortes: CORTES_ADULTO, i: '354029203.webp',
+      t: 'Diseño a medida: frente, espalda, fotos y textos a tu gusto.' }
+  ];
+  function tarjeta(prod, k, tipo) {
+    var foto = '<div class="prod-foto"><img src="../assets/img/productos/' + prod.i + '" alt="' + prod.n + '" loading="lazy" width="300" height="300">' +
+      (prod.logo ? '<span class="logo-aca">TU LOGO ACÁ</span>' : '') +
+      (prod.cotizar ? '<span class="cotiza-tag">A medida</span>' : '') + '</div>';
+    return '<article class="prod">' + foto + '<b>' + prod.n + '</b>' +
+      (prod.t ? '<span class="c-ayuda" style="margin:0">' + prod.t + '</span>' : '') +
+      '<span class="precio-chico">' + prod.p + '</span>' +
+      '<button type="button" class="btn" data-prod="' + tipo + '|' + k + '">' + (prod.cotizar ? 'Pedir presupuesto' : 'Agregar') + '</button></article>';
+  }
+  var gf = document.getElementById('grilla-fija'), gc = document.getElementById('grilla-cotizar');
+  gf.innerHTML = FIJOS.map(function (p, k) { return tarjeta(p, k, 'f'); }).join('');
+  gc.innerHTML = COTIZAR.map(function (p, k) { return tarjeta(p, k, 'c'); }).join('');
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-prod]'); if (!b || !window.agregarAlCarrito) return;
+    var k = b.getAttribute('data-prod').split('|');
+    window.agregarAlCarrito((k[0] === 'f' ? FIJOS : COTIZAR)[+k[1]]);
+  });
+})();
+</script>
+</body>
+</html>
